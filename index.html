@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>I love you Ponnu 💖</title>
+  <style>
+    :root{
+      --bg:#0f1020;
+      --card:#121225;
+      --accent:#ff6b8a;
+      --soft:#ffd8e0;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{
+      background: radial-gradient(circle at 10% 20%, #1b1b2f 0%, var(--bg) 40%), linear-gradient(180deg,#0b0b12 0%, #12121b 100%);
+      color: white;display:flex;align-items:center;justify-content:center;padding:32px;
+    }
+    .card{
+      width:min(880px,96%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:36px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      position:relative;
+      overflow:hidden;
+      text-align:center;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    h1{font-size:clamp(28px,6vw,56px);margin:0 0 8px;letter-spacing:0.6px}
+    p.lead{margin:0 0 18px;color:var(--soft);font-size:18px}
+    .message{
+      font-size:20px;background:var(--glass);padding:18px;border-radius:12px;margin:18px auto;max-width:720px;color:#fff8f9;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+    .big-heart{font-size:72px;margin:18px 0;transform:translateY(-6px)}
+
+    .row{display:flex;gap:12px;justify-content:center;margin-top:12px}
+    .btn{background:linear-gradient(90deg,var(--accent),#ff8aa4);border:none;padding:12px 18px;border-radius:999px;font-weight:600;cursor:pointer;color:#111}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--soft)}
+
+    /* animated floating hearts */
+    .heart{
+      position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%) rotate(45deg);
+      background:var(--accent);border-radius:3px;opacity:0;pointer-events:none;
+      will-change:transform,opacity;
+    }
+    .heart:before,.heart:after{content:'';position:absolute;background:var(--accent);width:14px;height:14px;border-radius:50%}
+    .heart:before{top:-7px;left:0}
+    .heart:after{left:7px;top:0}
+
+    footer{margin-top:18px;color:rgba(255,255,255,0.38);font-size:13px}
+
+    @media (max-width:520px){.card{padding:24px}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="big-heart">💘</div>
+    <h1>i love you ponnu</h1>
+    <p class="lead">Nilu loves you ummmaa</p>
+
+    <div class="message">Hey — this little page is made just for you. Click the heart button to fill the screen with hearts and a sweet message.</div>
+
+    <div class="row">
+      <button class="btn" id="loveBtn">Send love 💖</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+    </div>
+
+    <footer>Made with a silly script and lots of ❤️</footer>
+  </div>
+
+  <script>
+    // create floating hearts on click
+    const btn = document.getElementById('loveBtn');
+    const reset = document.getElementById('resetBtn');
+
+    function makeHeart(x, y){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      document.body.appendChild(h);
+      // start position
+      h.style.left = x + 'px';
+      h.style.top = y + 'px';
+      h.style.opacity = 1;
+      const dx = (Math.random()-0.5) * 200;
+      const dy = - (120 + Math.random()*360);
+      const scale = 0.6 + Math.random()*1.2;
+      h.animate([
+        { transform: `translate(-50%,-50%) translate(0px,0px) scale(${scale}) rotate(${(Math.random()*40)-20}deg)`, opacity:1 },
+        { transform: `translate(-50%,-50%) translate(${dx}px, ${dy}px) scale(${scale*0.4}) rotate(${(Math.random()*80)-40}deg)`, opacity:0 }
+      ], { duration: 1400 + Math.random()*1200, easing: 'cubic-bezier(.2,.8,.2,1)'} ).onfinish = () => h.remove();
+    }
+
+    btn.addEventListener('click', (e)=>{
+      const rect = document.body.getBoundingClientRect();
+      // spawn many hearts from around the button
+      for(let i=0;i<24;i++){
+        const x = e.clientX + (Math.random()-0.5)*80;
+        const y = e.clientY + (Math.random()-0.5)*40;
+        setTimeout(()=> makeHeart(x,y), i*25);
+      }
+      // show a temporary big message
+      showTemporaryMessage('Sending all my love to you 💓');
+    });
+
+    reset.addEventListener('click', ()=>{
+      // small reset animation
+      showTemporaryMessage('Page reset — click the heart again!');
+    });
+
+    function showTemporaryMessage(text){
+      const msg = document.querySelector('.message');
+      const old = msg.textContent;
+      msg.textContent = text;
+      setTimeout(()=> msg.textContent = old, 2500);
+    }
+
+    // small keyboard shortcut: press "L" for love
+    document.addEventListener('keydown', (e)=>{ if(e.key.toLowerCase()==='l') btn.click(); });
+  </script>
+</body>
+</html>
